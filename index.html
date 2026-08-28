@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Heritage Barber Co. | Classic Barbershop in Austin, TX</title>
+<meta name="description" content="Traditional barbering and premium grooming in downtown Austin, TX. Book your appointment online — classic haircuts, beard trims, hot towel shaves.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,900;1,600&family=Jost:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          'hb-black': '#0A0A08',
+          'hb-black-soft': '#161310',
+          'hb-line': '#2E2A22',
+          'hb-gold': '#C5A880',
+          'hb-gold-deep': '#8C6D45',
+          'hb-gold-light': '#E9DFC8',
+          'hb-cream': '#F6F1E7',
+        },
+        fontFamily: {
+          display: ['"Playfair Display"', 'serif'],
+          body: ['"Jost"', 'ui-sans-serif', 'sans-serif'],
+        },
+        letterSpacing: {
+          wide2: '.18em',
+          wide3: '.32em',
+        },
+      }
+    }
+  }
+</script>
+
+<style>
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Jost', sans-serif; }
+  ::selection { background:#C5A880; color:#0A0A08; }
+
+  .reveal { opacity: 0; transform: translateY(26px); transition: opacity .9s ease, transform .9s ease; }
+  .reveal.is-visible { opacity: 1; transform: translateY(0); }
+  .reveal-delay-1.is-visible { transition-delay:.12s; }
+  .reveal-delay-2.is-visible { transition-delay:.24s; }
+  .reveal-delay-3.is-visible { transition-delay:.36s; }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .reveal, .reveal.is-visible { opacity: 1 !important; transform: none !important; transition: none !important; }
+  }
+
+  a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
+    outline: 2px solid #C5A880; outline-offset: 3px; border-radius: 2px;
+  }
+
+  .map-frame { filter: grayscale(1) contrast(1.05) brightness(.85) sepia(.15); transition: filter .7s ease; }
+  .map-frame:hover, .map-frame:focus-within { filter: grayscale(0) sepia(0); }
+
+  #mobile-menu { transition: opacity .35s ease, visibility .35s ease; }
+  #mobile-menu.hidden-menu { opacity: 0; visibility: hidden; pointer-events: none; }
+
+  .scroll-cue { animation: bob 2.2s ease-in-out infinite; }
+  @keyframes bob { 0%,100%{ transform: translateY(0); } 50%{ transform: translateY(8px); } }
+  @media (prefers-reduced-motion: reduce) { .scroll-cue { animation: none; } }
+</style>
+</head>
+
+<body class="bg-hb-cream text-hb-black antialiased">
+
+<!-- ============ SVG SPRITE: CREST EMBLEM (signature element) ============ -->
+<svg width="0" height="0" class="absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <path id="arcTop" d="M 28,100 A 72,72 0 0 1 172,100" />
+    <path id="arcBottom" d="M 172,100 A 72,72 0 0 1 28,100" />
+
+    <!-- Small icon-only medallion, used in the header at small sizes -->
+    <symbol id="crest-mark" viewBox="0 0 200 200">
+      <circle cx="100" cy="100" r="90" fill="none" stroke="currentColor" stroke-width="2.5"/>
+      <circle cx="100" cy="100" r="76" fill="none" stroke="currentColor" stroke-width="1"/>
+      <text x="100" y="121" text-anchor="middle" font-family="Playfair Display, serif" font-weight="700" font-size="58" fill="currentColor">H</text>
+      <line x1="60" y1="140" x2="140" y2="140" stroke="currentColor" stroke-width="1.5"/>
+    </symbol>
+
+    <!-- Full crest with arced type + laurel, used as hero watermark and in the footer -->
+    <symbol id="crest-full" viewBox="0 0 200 200">
+      <circle cx="100" cy="100" r="95" fill="none" stroke="currentColor" stroke-width="1.5"/>
+      <circle cx="100" cy="100" r="80" fill="none" stroke="currentColor" stroke-width="1"/>
+      <text font-size="9.5" letter-spacing="3" fill="currentColor">
+        <textPath href="#arcTop" startOffset="50%" text-anchor="middle">THE HERITAGE BARBER CO</textPath>
+      </text>
+      <text font-size="9.5" letter-spacing="3" fill="currentColor">
+        <textPath href="#arcBottom" startOffset="50%" text-anchor="middle">EST. 2010 &#8226; AUSTIN, TX</textPath>
+      </text>
+      <circle cx="28" cy="100" r="2" fill="currentColor"/>
+      <circle cx="172" cy="100" r="2" fill="currentColor"/>
+
+      <g stroke="currentColor" stroke-width="1.3" fill="none" stroke-linecap="round">
+        <path d="M70,152 Q58,130 61,106"/>
+        <path d="M61,138 L50,133 M63,122 L52,118 M62,110 L52,107"/>
+        <path d="M130,152 Q142,130 139,106"/>
+        <path d="M139,138 L150,133 M137,122 L148,118 M138,110 L148,107"/>
+      </g>
+      <text x="100" y="114" text-anchor="middle" font-family="Playfair Display, serif" font-weight="700" font-size="28" letter-spacing="2" fill="currentColor">HBC</text>
+    </symbol>
+  </defs>
+</svg>
+
+<!-- ============ HEADER ============ -->
+<header class="fixed top-0 inset-x-0 z-50 bg-hb-black/95 backdrop-blur border-b border-hb-line">
+  <div class="max-w-7xl mx-auto px-5 sm:px-8">
+    <div class="h-20 flex items-center justify-between">
+
+      <a href="#home" class="flex items-center gap-3 shrink-0">
+        <svg class="w-10 h-10 text-hb-gold" aria-hidden="true"><use href="#crest-mark"/></svg>
+        <span class="font-display leading-tight text-hb-cream hidden sm:block">
+          <span class="block text-base tracking-wide2">The Heritage</span>
+          <span class="block text-xs tracking-wide3 text-hb-gold -mt-0.5">BARBER CO.</span>
+        </span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-10 text-xs tracking-wide2 uppercase text-hb-cream/75">
+        <a href="#services" class="hover:text-hb-gold transition-colors">Services</a>
+        <a href="#barbers" class="hover:text-hb-gold transition-colors">Barbers</a>
+        <a href="#gallery" class="hover:text-hb-gold transition-colors">Gallery</a>
+        <a href="#why-us" class="hover:text-hb-gold transition-colors">Why Us</a>
+        <a href="#contact" class="hover:text-hb-gold transition-colors">Location</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <!-- Simulated booking link — replace with your real Booksy / Fresha booking URL -->
+        <a href="https://booksy.com/en-us/" target="_blank" rel="noopener"
+           class="hidden sm:inline-flex items-center gap-2 bg-hb-gold text-hb-black px-6 py-2.5 text-xs font-semibold tracking-wide2 uppercase hover:bg-hb-gold-light transition-colors">
+          Book Appointment
+        </a>
+
+        <button id="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu"
+                class="md:hidden text-hb-cream p-2 -mr-2">
+          <svg id="icon-open" class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile menu -->
+  <div id="mobile-menu" class="hidden-menu md:hidden fixed inset-0 top-20 bg-hb-black z-40 flex flex-col">
+    <nav class="flex-1 flex flex-col items-center justify-center gap-8 text-lg tracking-wide2 uppercase text-hb-cream">
+      <a href="#services" class="mobile-link hover:text-hb-gold transition-colors">Services</a>
+      <a href="#barbers" class="mobile-link hover:text-hb-gold transition-colors">Barbers</a>
+      <a href="#gallery" class="mobile-link hover:text-hb-gold transition-colors">Gallery</a>
+      <a href="#why-us" class="mobile-link hover:text-hb-gold transition-colors">Why Us</a>
+      <a href="#contact" class="mobile-link hover:text-hb-gold transition-colors">Location</a>
+      <a href="https://booksy.com/en-us/" target="_blank" rel="noopener"
+         class="mt-4 bg-hb-gold text-hb-black px-10 py-3 text-sm font-semibold tracking-wide2">Book Appointment</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section id="home" class="relative min-h-screen flex items-center overflow-hidden bg-hb-black pt-20">
+  <div class="absolute inset-0">
+    <img src="https://images.unsplash.com/photo-1622286346003-c5c7e63b1424?auto=format&fit=crop&w=1800&q=70"
+         alt="Interior of The Heritage Barber Co. barbershop" class="w-full h-full object-cover opacity-45">
+    <div class="absolute inset-0 bg-gradient-to-t from-hb-black via-hb-black/85 to-hb-black/55"></div>
+    <div class="absolute inset-0 bg-gradient-to-r from-hb-black/90 via-hb-black/40 to-transparent"></div>
+  </div>
+
+  <svg class="absolute -right-24 top-1/2 -translate-y-1/2 w-[560px] h-[560px] text-hb-gold opacity-[0.07] hidden lg:block pointer-events-none" aria-hidden="true">
+    <use href="#crest-full"/>
+  </svg>
+
+  <div class="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 py-24 w-full">
+    <p class="reveal text-hb-gold text-xs sm:text-sm tracking-wide3 uppercase mb-6 flex items-center gap-3">
+      <span class="w-8 h-px bg-hb-gold"></span> Austin's Finest Traditional Barbershop
+    </p>
+
+    <h1 class="reveal reveal-delay-1 font-display text-5xl sm:text-6xl lg:text-[5.5rem] leading-[1.05] text-hb-cream max-w-3xl">
+      Classic Cuts &amp; <span class="italic text-hb-gold">Premium</span> Grooming
+    </h1>
+
+    <p class="reveal reveal-delay-2 mt-7 text-hb-cream/75 text-base sm:text-lg max-w-xl leading-relaxed">
+      Old-world craftsmanship on Heritage Lane in downtown Austin — where every appointment runs on time,
+      and every cut is treated like a ritual, not a rush.
+    </p>
+
+    <div class="reveal reveal-delay-3 mt-10 flex flex-col sm:flex-row flex-wrap gap-4">
+      <a href="https://booksy.com/en-us/" target="_blank" rel="noopener"
+         class="inline-flex items-center justify-center gap-2 bg-hb-gold text-hb-black px-8 py-4 text-sm font-semibold tracking-wide2 uppercase hover:bg-hb-gold-light transition-colors">
+        Book Appointment
+      </a>
+      <a href="tel:+15125550142"
+         class="inline-flex items-center justify-center gap-2 border border-hb-cream/40 text-hb-cream px-8 py-4 text-sm font-semibold tracking-wide2 uppercase hover:border-hb-gold hover:text-hb-gold transition-colors">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L14 13l5 2v4a2 2 0 0 1-2 2C9.5 21 3 14.5 3 6a2 2 0 0 1 1-2Z"/></svg>
+        Call Now
+      </a>
+      <a href="https://wa.me/15125550142" target="_blank" rel="noopener"
+         class="inline-flex items-center justify-center gap-2 border border-hb-gold/60 text-hb-gold px-8 py-4 text-sm font-semibold tracking-wide2 uppercase hover:bg-hb-gold hover:text-hb-black transition-colors">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-8.9 8.4 8.6 8.6 0 0 1-4-1L3 20l1.2-4.9A8.4 8.4 0 1 1 21 11.5Z"/><path d="M8.5 10.2c.4 2.7 2.6 4.9 5.3 5.3"/></svg>
+        WhatsApp
+      </a>
+    </div>
+
+    <div class="reveal reveal-delay-3 mt-10 flex items-center gap-3 text-hb-cream/60 text-xs tracking-wide2 uppercase">
+      <span class="flex text-hb-gold gap-0.5">
+        <svg viewBox="0 0 20 20" fill="currentColor" class="w-4 h-4"><path d="M10 1l2.6 5.6 6.1.6-4.6 4.1 1.3 6-5.4-3.1L4.6 17.3l1.3-6L1.3 7.2l6.1-.6L10 1Z"/></svg>
+        <svg viewBox="0 0 20 20" fill="currentColor" class="w-4 h-4"><path d="M10 1l2.6 5.6 6.1.6-4.6 4.1 1.3 6-5.4-3.1L4.6 17.3l1.3-6L1.3 7.2l6.1-.6L10 1Z"/></svg>
+        <svg viewBox="0 0 20 20" fill="currentColor" class="w-4 h-4"><path d="M10 1l2.6 5.6 6.1.6-4.6 4.1 1.3 6-5.4-3.1L4.6 17.3l1.3-6L1.3 7.2l6.1-.6L10 1Z"/></svg>
+        <svg viewBox="0 0 20 20" fill="currentColor" class="w-4 h-4"><path d="M10 1l2.6 5.6 6.1.6-4.6 4.1 1.3 6-5.4-3.1L4.6 17.3l1.3-6L1.3 7.2l6.1-.6L10 1Z"/></svg>
+        <svg viewBox="0 0 20 20" fill="currentColor" class="w-4 h-4"><path d="M10 1l2.6 5.6 6.1.6-4.6 4.1 1.3 6-5.4-3.1L4.6 17.3l1.3-6L1.3 7.2l6.1-.6L10 1Z"/></svg>
+      </span>
+      Rated 5.0 by 200+ regulars
+    </div>
+  </div>
+
+  <a href="#services" aria-label="Scroll to services" class="scroll-cue hidden sm:flex absolute bottom-8 left-1/2 -translate-x-1/2 flex-col items-center gap-2 text-hb-cream/50 hover:text-hb-gold transition-colors">
+    <span class="text-[10px] tracking-wide3 uppercase">Scroll</span>
+    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M6 14l6 6 6-6"/></svg>
+  </a>
+</section>
+
+<!-- ============ SERVICES & PRICING ============ -->
+<section id="services" class="bg-hb-cream py-24 sm:py-28">
+  <div class="max-w-7xl mx-auto px-5 sm:px-8">
+    <div class="reveal max-w-xl">
+      <p class="text-hb-gold-deep text-xs tracking-wide3 uppercase mb-4 flex items-center gap-3">
+        <span class="w-8 h-px bg-hb-gold-deep"></span> The Menu
+      </p>
+      <h2 class="font-display text-4xl sm:text-5xl leading-tight">Services &amp; Pricing</h2>
+      <p class="mt-5 text-hb-black/60 leading-relaxed">
+        No hidden fees, no upselling — just honest, expert work at a fair price. Every service ends with a hot towel finish.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 mt-14">
+
+      <!-- Classic Haircut -->
+      <div class="reveal group bg-white border border-hb-black/10 hover:border-hb-gold p-8 sm:p-10 transition-colors">
+        <svg class="w-8 h-8 text-hb-gold-deep" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><line x1="8.5" y1="7.5" x2="19" y2="18"/><line x1="8.5" y1="16.5" x2="19" y2="6"/><line x1="11" y1="12" x2="19" y2="12"/>
+        </svg>
+        <h3 class="font-display text-2xl mt-6">Classic Haircut</h3>
+        <p class="mt-2 text-sm text-hb-black/55 leading-relaxed">A precision scissor-over-comb cut, shaped to you and finished with a hot towel and styling balm.</p>
+        <div class="flex items-end justify-between mt-8 pt-6 border-t border-hb-black/10">
+          <span class="font-display text-3xl text-hb-gold-deep">$35</span>
+          <span class="text-xs tracking-wide2 uppercase text-hb-black/45">30 Min</span>
+        </div>
+      </div>
+
+      <!-- Beard Trim -->
+      <div class="reveal reveal-delay-1 group bg-white border border-hb-black/10 hover:border-hb-gold p-8 sm:p-10 transition-colors">
+        <svg class="w-8 h-8 text-hb-gold-deep" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 14 12 5l7 7-9 9-7-7Z"/><path d="M6 17 3 20"/>
+        </svg>
+        <h3 class="font-display text-2xl mt-6">Beard Trim</h3>
+        <p class="mt-2 text-sm text-hb-black/55 leading-relaxed">Straight-razor edging and scissor detailing, finished with warm beard oil.</p>
+        <div class="flex items-end justify-between mt-8 pt-6 border-t border-hb-black/10">
+          <span class="font-display text-3xl text-hb-gold-deep">$25</span>
+          <span class="text-xs tracking-wide2 uppercase text-hb-black/45">20 Min</span>
+        </div>
+      </div>
+
+      <!-- Full Service Combo -->
+      <div class="reveal group bg-white border border-hb-gold p-8 sm:p-10 relative transition-colors">
+        <span class="absolute -top-3 left-8 bg-hb-gold text-hb-black text-[10px] tracking-wide2 uppercase font-semibold px-3 py-1">Most Popular</span>
+        <svg class="w-8 h-8 text-hb-gold-deep" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="12" height="12" rx="1"/><rect x="9" y="9" width="12" height="12" rx="1"/>
+        </svg>
+        <h3 class="font-display text-2xl mt-6">Full Service Combo</h3>
+        <p class="mt-2 text-sm text-hb-black/55 leading-relaxed">Our signature experience — haircut, beard trim, and a hot towel finish, back to back.</p>
+        <div class="flex items-end justify-between mt-8 pt-6 border-t border-hb-black/10">
+          <span class="font-display text-3xl text-hb-gold-deep">$55</span>
+          <span class="text-xs tracking-wide2 uppercase text-hb-black/45">50 Min</span>
+        </div>
+      </div>
+
+      <!-- Royal Shave -->
+      <div class="reveal reveal-delay-1 group bg-white border border-hb-black/10 hover:border-hb-gold p-8 sm:p-10 transition-colors">
+        <svg class="w-8 h-8 text-hb-gold-deep" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 8 7 14 12 6 17 14 21 8 19 18 5 18Z"/>
+        </svg>
+        <h3 class="font-display text-2xl mt-6">Royal Shave</h3>
+        <p class="mt-2 text-sm text-hb-black/55 leading-relaxed">A traditional hot-lather straight-razor shave, three hot towels, and cold balm to close.</p>
+        <div class="flex items-end justify-between mt-8 pt-6 border-t border-hb-black/10">
+          <span class="font-display text-3xl text-hb-gold-deep">$40</span>
+          <span class="text-xs tracking-wide2 uppercase text-hb-black/45">35 Min</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ DIFFERENTIALS ============ -->
+<section id="why-us" class="bg-hb-black py-24 sm:py-28">
+  <div class="max-w-7xl mx-auto px-5 sm:px-8">
+    <div class="reveal max-w-xl mx-auto text-center">
+      <p class="text-hb-gold text-xs tracking-wide3 uppercase mb-4 flex items-center justify-center gap-3">
+        <span class="w-8 h-px bg-hb-gold"></span> Why Heritage <span class="w-8 h-px bg-hb-gold"></span>
+      </p>
+      <h2 class="font-display text-4xl sm:text-5xl text-hb-cream leading-tight">The Difference Is In The Details</h2>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-12 md:gap-10 mt-16 text-center">
+
+      <div class="reveal flex flex-col items-center">
+        <span class="w-16 h-16 flex items-center justify-center border border-hb-gold rounded-full text-hb-gold">
+          <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>
+        </span>
+        <h3 class="font-display text-xl text-hb-cream mt-6">Punctual Appointments</h3>
+        <p class="mt-3 text-sm text-hb-cream/60 max-w-xs leading-relaxed">We respect your schedule. Book a time and we're ready when you walk in — no waiting rooms, no delays.</p>
+      </div>
+
+      <div class="reveal reveal-delay-1 flex flex-col items-center">
+        <span class="w-16 h-16 flex items-center justify-center border border-hb-gold rounded-full text-hb-gold">
+          <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h10l-1.2 13.5A2 2 0 0 1 13.8 18h-3.6a2 2 0 0 1-2-1.5L7 3Z"/><path d="M9 3l3 7 3-7"/><line x1="9" y1="21" x2="15" y2="21"/><line x1="12" y1="18" x2="12" y2="21"/></svg>
+        </span>
+        <h3 class="font-display text-xl text-hb-cream mt-6">Complimentary Drink</h3>
+        <p class="mt-3 text-sm text-hb-cream/60 max-w-xs leading-relaxed">Whiskey, coffee, or sparkling water — settle in with a drink on the house while you wait.</p>
+      </div>
+
+      <div class="reveal reveal-delay-2 flex flex-col items-center">
+        <span class="w-16 h-16 flex items-center justify-center border border-hb-gold rounded-full text-hb-gold">
+          <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="5"/><path d="M8.5 12.5 7 21l5-2.5L17 21l-1.5-8.5"/></svg>
+        </span>
+        <h3 class="font-display text-xl text-hb-cream mt-6">Expert Barbers</h3>
+        <p class="mt-3 text-sm text-hb-cream/60 max-w-xs leading-relaxed">Every barber on our team trained for 5+ years in classic technique. No apprentices, no shortcuts.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ BARBERS ============ -->
+<section id="barbers" class="bg-hb-black py-24 sm:py-28">
+  <div class="max-w-7xl mx-auto px-5 sm:px-8">
+    <div class="reveal max-w-xl mx-auto text-center">
+      <p class="text-hb-gold text-xs tracking-wide3 uppercase mb-4 flex items-center justify-center gap-3">
+        <span class="w-8 h-px bg-hb-gold"></span> Meet The Team <span class="w-8 h-px bg-hb-gold"></span>
+      </p>
+      <h2 class="font-display text-4xl sm:text-5xl text-hb-cream leading-tight">The Hands Behind The Craft</h2>
+      <p class="mt-5 text-hb-cream/60 leading-relaxed">Two master barbers, one shared respect for timeless technique and modern detail.</p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 mt-14 max-w-5xl mx-auto">
+      <article class="reveal group border border-hb-line bg-hb-black-soft">
+        <div class="aspect-[4/3] overflow-hidden">
+          <img src="https://images.unsplash.com/photo-1582095133179-bfd08e2fc6b3?auto=format&fit=crop&w=900&q=75"
+               alt="Elias Morgan, master barber at The Heritage Barber Co." loading="lazy" class="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700">
+        </div>
+        <div class="p-8 sm:p-10">
+          <p class="text-hb-gold text-xs tracking-wide2 uppercase">Classic Cuts &amp; Straight Razors</p>
+          <h3 class="font-display text-3xl text-hb-cream mt-3">Elias Morgan</h3>
+          <p class="mt-4 text-sm text-hb-cream/65 leading-relaxed">With over a decade behind the chair, Elias is known for precise scissor work, traditional fades, and a calm, deliberate finish every time.</p>
+        </div>
+      </article>
+
+      <article class="reveal reveal-delay-1 group border border-hb-line bg-hb-black-soft">
+        <div class="aspect-[4/3] overflow-hidden">
+          <img src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&w=900&q=75"
+               alt="Julian Reed, master barber at The Heritage Barber Co." loading="lazy" class="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700">
+        </div>
+        <div class="p-8 sm:p-10">
+          <p class="text-hb-gold text-xs tracking-wide2 uppercase">Fades &amp; Beard Sculpting</p>
+          <h3 class="font-display text-3xl text-hb-cream mt-3">Julian Reed</h3>
+          <p class="mt-4 text-sm text-hb-cream/65 leading-relaxed">Julian blends modern texture with old-school discipline, creating clean fades and tailored beard shapes that grow out as well as they start.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GALLERY + TESTIMONIALS ============ -->
+<section id="gallery" class="bg-hb-cream py-24 sm:py-28">
+  <div class="max-w-7xl mx-auto px-5 sm:px-8">
+
+    <div class="reveal max-w-xl">
+      <p class="text-hb-gold-deep text-xs tracking-wide3 uppercase mb-4 flex items-center gap-3">
+        <span class="w-8 h-px bg-hb-gold-deep"></span> The Craft
+      </p>
+      <h2 class="font-display text-4xl sm:text-5xl leading-tight">Fresh From The Chair</h2>
+    </div>
+
+    <div class="grid grid-cols-2 md:grid-cols-3 gap-3 sm:gap-4 mt-12">
+      <figure class="reveal group relative aspect-square overflow-hidden border border-hb-gold/30">
+        <img src="https://images.unsplash.com/photo-1647140655214-e4a2d914971f?auto=format&fit=crop&w=700&q=70" alt="Barber giving a client a precision fade haircut" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+        <figcaption class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-hb-black/90 to-transparent text-hb-cream text-xs tracking-wide2 uppercase px-4 py-3 opacity-0 group-hover:opacity-100 transition-opacity">Skin Fade</figcaption>
+      </figure>
+      <figure class="reveal reveal-delay-1 group relative aspect-square overflow-hidden border border-hb-gold/30">
+        <img src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?auto=format&fit=crop&w=700&q=70" alt="Classic black leather barber chair at The Heritage Barber Co." loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+        <figcaption class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-hb-black/90 to-transparent text-hb-cream text-xs tracking-wide2 uppercase px-4 py-3 opacity-0 group-hover:opacity-100 transition-opacity">The Chair</figcaption>
+      </figure>
+      <figure class="reveal reveal-delay-2 group relative aspect-square overflow-hidden border border-hb-gold/30">
+        <img src="https://images.unsplash.com/photo-1506029214967-eef911357d1b?auto=format&fit=crop&w=700&q=70" alt="Traditional straight-razor shave finish" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+        <figcaption class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-hb-black/90 to-transparent text-hb-cream text-xs tracking-wide2 uppercase px-4 py-3 opacity-0 group-hover:opacity-100 transition-opacity">Straight Razor Finish</figcaption>
+      </figure>
+      <figure class="reveal group relative aspect-square overflow-hidden border border-hb-gold/30">
+        <img src="https://images.unsplash.com/photo-1517832606299-7ae9b720a186?auto=format&fit=crop&w=700&q=70" alt="Barber sculpting a client's beard with scissors" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+        <figcaption class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-hb-black/90 to-transparent text-hb-cream text-xs tracking-wide2 uppercase px-4 py-3 opacity-0 group-hover:opacity-100 transition-opacity">Beard Sculpting</figcaption>
+      </figure>
+      <figure class="reveal reveal-delay-1 group relative aspect-square overflow-hidden border border-hb-gold/30">
+        <img src="https://images.unsplash.com/photo-1593702275687-f8b402bf1fb5?auto=format&fit=crop&w=700&q=70" alt="Barber styling a classic pompadour haircut" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+        <figcaption class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-hb-black/90 to-transparent text-hb-cream text-xs tracking-wide2 uppercase px-4 py-3 opacity-0 group-hover:opacity-100 transition-opacity">Classic Pompadour</figcaption>
+      </figure>
+      <figure class="reveal reveal-delay-2 group relative aspect-square overflow-hidden border border-hb-gold/30">
+        <img src="https://images.unsplash.com/photo-1605497788044-5a32c7078486?auto=format&fit=crop&w=700&q=70" alt="Barber finishing and styling a client's fresh haircut" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+        <figcaption class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-hb-black/90 to-transparent text-hb-cream text-xs tracking-wide2 uppercase px-4 py-3 opacity-0 group-hover:opacity-100 transition-opacity">The Finishing Touch</figcaption>
+      </figure>
+    </div>
+
+    <!-- Testimonials -->
+    <div class="mt-24">
+      <div class="reveal max-w-xl">
+        <p class="text-hb-gold-deep text-xs tracking-wide3 uppercase mb-4 flex items-center gap-3">
+          <span class="w-8 h-px bg-hb-gold-deep"></span> Word On The Street
+        </p>
+        <h2 class="font-display text-4xl sm:text-5xl leading-tight">What Our Regulars Say</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-12">
+        <div class="reveal bg-hb-black border border-hb-line p-8">
+          <div class="flex gap-1 text-hb-gold">
+            <svg viewBox="0 0 20 20" fill="currentColor" class="w-4 h-4"><path d="M10 1l2.6 5.6 6.1.6-4.6 4.1 1.3 6-5.4-3.1L4.6 17.3l1.3-6L1.3 7.2l6.1-.6L10 1Z"/></svg>
+            <svg viewBox="0 0 20 20" fill="currentColor" class="w-4 h-4"><path d="M10 1l2.6 5.6 6.1.6-4.6 4.1 1.3 6-5.4-3.1L4.6 17.3l1.3-6L1.3 7.2l6.1-.6L10 1Z"/></svg>
+            <svg viewBox="0 0 20 20" fill="currentColor" class="w-4 h-4"><path d="M10 1l2.6 5.6 6.1.6-4.6 4.1 1.3 6-5.4-3.1L4.6 17.3l1.3-6L1.3 7.2l6.1-.6L10 1Z"/></svg>
+            <svg viewBox="0 0 20 20" fill="currentColor" class="w-4 h-4"><path d="M10 1l2.6 5.6 6.1.6-4.6 4.1 1.3 6-5.4-3.1L4.6 17.3l1.3-6L1.3 7.2l6.1-.6L10 1Z"/></svg>
+            <svg viewBox="0 0 20 20" fill="currentColor" class="w-4 h-4"><path d="M10 1l2.6 5.6 6.1.6-4.6 4.1 1.3 6-5.4-3.1L4.6 17.3l1.3-6L1.3 7.2l6.1-.6L10 1Z"/></svg>
+          </div>
+          <p class="mt-5 text-hb-cream/85 text-sm leading-relaxed italic">"Best fade I've had in Austin. Booked online, walked in, no wait — exactly as promised."</p>
+          <p class="mt-5 text-xs tracking-wide2 uppercase text-hb-gold">James R. — South Congress</p>
+        </div>
+
+        <div class="reveal reveal-delay-1 bg-hb-black border border-hb-line p-8">
+          <div class="flex gap-1 text-hb-gold">
+            <svg viewBox="0 0 20 20" fill="currentColor" class="w-4 h-4"><path d="M10 1l2.6 5.6 6.1.6-4.6 4.1 1.3 6-5.4-3.1L4.6 17.3l1.3-6L1.3 7.2l6.1-.6L10 1Z"/></svg>
+            <svg viewBox="0 0 20 20" fill="currentColor" class="w-4 h-4"><path d="M10 1l2.6 5.6 6.1.6-4.6 4.1 1.3 6-5.4-3.1L4.6 17.3l1.3-6L1.3 7.2l6.1-.6L10 1Z"/></svg>
+            <svg viewBox="0 0 20 20" fill="currentColor" class="w-4 h-4"><path d="M10 1l2.6 5.6 6.1.6-4.6 4.1 1.3 6-5.4-3.1L4.6 17.3l1.3-6L1.3 7.2l6.1-.6L10 1Z"/></svg>
+            <svg viewBox="0 0 20 20" fill="currentColor" class="w-4 h-4"><path d="M10 1l2.6 5.6 6.1.6-4.6 4.1 1.3 6-5.4-3.1L4.6 17.3l1.3-6L1.3 7.2l6.1-.6L10 1Z"/></svg>
+            <svg viewBox="0 0 20 20" fill="currentColor" class="w-4 h-4"><path d="M10 1l2.6 5.6 6.1.6-4.6 4.1 1.3 6-5.4-3.1L4.6 17.3l1.3-6L1.3 7.2l6.1-.6L10 1Z"/></svg>
+          </div>
+          <p class="mt-5 text-hb-cream/85 text-sm leading-relaxed italic">"The hot towel shave alone is worth the trip. Feels like a barbershop from another era."</p>
+          <p class="mt-5 text-xs tracking-wide2 uppercase text-hb-gold">Marcus T. — Downtown Austin</p>
+        </div>
+
+        <div class="reveal reveal-delay-2 bg-hb-black border border-hb-line p-8">
+          <div class="flex gap-1 text-hb-gold">
+            <svg viewBox="0 0 20 20" fill="currentColor" class="w-4 h-4"><path d="M10 1l2.6 5.6 6.1.6-4.6 4.1 1.3 6-5.4-3.1L4.6 17.3l1.3-6L1.3 7.2l6.1-.6L10 1Z"/></svg>
+            <svg viewBox="0 0 20 20" fill="currentColor" class="w-4 h-4"><path d="M10 1l2.6 5.6 6.1.6-4.6 4.1 1.3 6-5.4-3.1L4.6 17.3l1.3-6L1.3 7.2l6.1-.6L10 1Z"/></svg>
+            <svg viewBox="0 0 20 20" fill="currentColor" class="w-4 h-4"><path d="M10 1l2.6 5.6 6.1.6-4.6 4.1 1.3 6-5.4-3.1L4.6 17.3l1.3-6L1.3 7.2l6.1-.6L10 1Z"/></svg>
+            <svg viewBox="0 0 20 20" fill="currentColor" class="w-4 h-4"><path d="M10 1l2.6 5.6 6.1.6-4.6 4.1 1.3 6-5.4-3.1L4.6 17.3l1.3-6L1.3 7.2l6.1-.6L10 1Z"/></svg>
+            <svg viewBox="0 0 20 20" fill="currentColor" class="w-4 h-4"><path d="M10 1l2.6 5.6 6.1.6-4.6 4.1 1.3 6-5.4-3.1L4.6 17.3l1.3-6L1.3 7.2l6.1-.6L10 1Z"/></svg>
+          </div>
+          <p class="mt-5 text-hb-cream/85 text-sm leading-relaxed italic">"Finally, a barbershop that takes appointments seriously. My barber remembers exactly how I like it."</p>
+          <p class="mt-5 text-xs tracking-wide2 uppercase text-hb-gold">Daniel K. — Zilker</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============ CTA BANNER ============ -->
+<section class="bg-hb-gold">
+  <div class="max-w-4xl mx-auto px-5 sm:px-8 py-14 text-center">
+    <h3 class="font-display text-3xl sm:text-4xl text-hb-black">Ready For Your Next Cut?</h3>
+    <p class="mt-3 text-hb-black/70 text-sm sm:text-base">Chairs fill up fast on weekends — reserve your spot in under a minute.</p>
+    <a href="https://booksy.com/en-us/" target="_blank" rel="noopener"
+       class="inline-flex items-center gap-2 mt-8 bg-hb-black text-hb-cream px-9 py-4 text-sm font-semibold tracking-wide2 uppercase hover:bg-hb-black-soft transition-colors">
+      Book Appointment
+    </a>
+  </div>
+</section>
+
+<!-- ============ FOOTER & LOCATION ============ -->
+<footer id="contact" class="bg-hb-black text-hb-cream">
+  <div class="max-w-7xl mx-auto px-5 sm:px-8 py-16 grid grid-cols-1 md:grid-cols-4 gap-12 border-b border-hb-line">
+
+    <div>
+      <svg class="w-14 h-14 text-hb-gold" aria-hidden="true"><use href="#crest-full"/></svg>
+      <p class="mt-5 text-sm text-hb-cream/60 leading-relaxed max-w-xs">
+        Traditional barbering and premium grooming, one appointment at a time.
+      </p>
+      <div class="flex items-center gap-3 mt-6">
+        <a href="https://instagram.com" target="_blank" rel="noopener" aria-label="Instagram"
+           class="w-10 h-10 flex items-center justify-center border border-hb-line hover:border-hb-gold hover:text-hb-gold transition-colors">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg>
+        </a>
+        <a href="https://facebook.com" target="_blank" rel="noopener" aria-label="Facebook"
+           class="w-10 h-10 flex items-center justify-center border border-hb-line hover:border-hb-gold hover:text-hb-gold transition-colors">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M15 8h-2a2 2 0 0 0-2 2v3H9v3h2v6h3v-6h2.2l.8-3H14v-2a1 1 0 0 1 1-1h2V8Z"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <div>
+      <h4 class="text-xs tracking-wide3 uppercase text-hb-gold mb-5">Quick Links</h4>
+      <ul class="space-y-3 text-sm text-hb-cream/70">
+        <li><a href="#services" class="hover:text-hb-gold transition-colors">Services &amp; Pricing</a></li>
+        <li><a href="#gallery" class="hover:text-hb-gold transition-colors">Gallery</a></li>
+        <li><a href="#why-us" class="hover:text-hb-gold transition-colors">Why Us</a></li>
+        <li><a href="https://booksy.com/en-us/" target="_blank" rel="noopener" class="hover:text-hb-gold transition-colors">Book Appointment</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h4 class="text-xs tracking-wide3 uppercase text-hb-gold mb-5">Hours</h4>
+      <ul class="space-y-3 text-sm text-hb-cream/70">
+        <li class="flex justify-between gap-4"><span>Mon – Fri</span><span>9:00 AM – 7:00 PM</span></li>
+        <li class="flex justify-between gap-4"><span>Saturday</span><span>9:00 AM – 5:00 PM</span></li>
+        <li class="flex justify-between gap-4"><span>Sunday</span><span class="text-hb-cream/45">Closed</span></li>
+      </ul>
+    </div>
+
+    <div>
+      <h4 class="text-xs tracking-wide3 uppercase text-hb-gold mb-5">Visit Us</h4>
+      <div class="flex items-start gap-3 text-sm text-hb-cream/70">
+        <svg class="w-4 h-4 mt-0.5 shrink-0 text-hb-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s7-6.5 7-11.5A7 7 0 0 0 5 9.5C5 14.5 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+        <span>128 Heritage Lane<br>Austin, TX 78701</span>
+      </div>
+      <div class="flex items-center gap-3 text-sm text-hb-cream/70 mt-4">
+        <svg class="w-4 h-4 shrink-0 text-hb-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L14 13l5 2v4a2 2 0 0 1-2 2C9.5 21 3 14.5 3 6a2 2 0 0 1 1-2Z"/></svg>
+        <a href="tel:+15125550142" class="hover:text-hb-gold transition-colors">(512) 555-0142</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Simulated Google Map -->
+  <div class="max-w-7xl mx-auto px-5 sm:px-8 py-10">
+    <div class="map-frame border border-hb-line h-64 sm:h-80">
+      <iframe
+        title="The Heritage Barber Co. location map"
+        src="https://maps.google.com/maps?q=128%20Heritage%20Lane%2C%20Austin%2C%20TX%2078701&z=15&output=embed"
+        class="w-full h-full grayscale-0"
+        style="border:0;" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+      </iframe>
+    </div>
+  </div>
+
+  <div class="max-w-7xl mx-auto px-5 sm:px-8 py-6 flex flex-col sm:flex-row justify-between items-center gap-3 text-xs text-hb-cream/40">
+    <p>&copy; 2026 The Heritage Barber Co. All rights reserved.</p>
+    <p class="tracking-wide2 uppercase">128 Heritage Lane, Austin, TX &#8226; (512) 555-0142</p>
+  </div>
+</footer>
+
+<script>
+  // Mobile menu toggle
+  const menuBtn = document.getElementById('menu-btn');
+  const mobileMenu = document.getElementById('mobile-menu');
+  const iconOpen = document.getElementById('icon-open');
+
+  function closeMenu() {
+    mobileMenu.classList.add('hidden-menu');
+    menuBtn.setAttribute('aria-expanded', 'false');
+  }
+  function openMenu() {
+    mobileMenu.classList.remove('hidden-menu');
+    menuBtn.setAttribute('aria-expanded', 'true');
+  }
+
+  menuBtn.addEventListener('click', () => {
+    const isOpen = menuBtn.getAttribute('aria-expanded') === 'true';
+    isOpen ? closeMenu() : openMenu();
+  });
+  document.querySelectorAll('.mobile-link').forEach(link => link.addEventListener('click', closeMenu));
+
+  // Scroll reveal
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const revealEls = document.querySelectorAll('.reveal');
+
+  if (reduceMotion || !('IntersectionObserver' in window)) {
+    revealEls.forEach(el => el.classList.add('is-visible'));
+  } else {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+
+    revealEls.forEach(el => observer.observe(el));
+  }
+</script>
+
+</body>
+</html>
